@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nico &amp; Raiko — n3ko212</title>
+<meta name="description" content="Nico & Raiko (n3ko212): music maker, remixer, editor and sound engineer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎧</text></svg>">
+<style>
+:root{--bg:#07080d;--s1:#0e1018;--s2:#151826;--bd:#222638;--fg:#eef0f7;--mut:#8a90a8;--a:#5eead4;--b:#818cf8;--r:16px}
+@media (prefers-color-scheme:light){:root{--bg:#f4f5fa;--s1:#fff;--s2:#eceef6;--bd:#d9dcea;--fg:#10121c;--mut:#5d6380;--a:#0d9488;--b:#4f46e5}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+a{color:inherit}.w{max-width:960px;margin:0 auto;padding:0 20px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em}
+header.top{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--bd)}
+header.top .w{display:flex;justify-content:space-between;align-items:center;height:56px}
+.brand{font-weight:700;text-decoration:none}.brand span{color:var(--a)}
+nav a{color:var(--mut);text-decoration:none;margin-left:18px;font-size:14px}nav a:hover{color:var(--fg)}
+.hero{position:relative;padding:72px 0 28px;text-align:center;overflow:hidden}
+.hero canvas{position:absolute;inset:auto 0 0 0;width:100%;height:150px;opacity:.55;pointer-events:none}
+.chip{display:inline-block;padding:5px 14px;border:1px solid var(--bd);border-radius:99px;background:var(--s1);color:var(--a);font-size:12px;text-transform:uppercase}
+h1{font-size:clamp(44px,12vw,92px);line-height:1;margin:22px 0 14px;letter-spacing:-.03em}
+h1 em{font-style:normal;background:linear-gradient(95deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:560px;margin:0 auto 28px;color:var(--mut);font-size:18px}
+.btn{display:inline-block;padding:12px 24px;border-radius:12px;font-weight:600;text-decoration:none;margin:4px;border:1px solid var(--bd);background:var(--s1)}
+.btn.p{background:linear-gradient(95deg,var(--a),var(--b));color:#04110f;border:0}
+.hero .w{position:relative;padding-bottom:150px}
+section{padding:54px 0}
+h2{font-size:13px;text-transform:uppercase;color:var(--a);margin:0 0 6px}
+.t{font-size:clamp(26px,5vw,38px);font-weight:700;letter-spacing:-.02em;margin:0 0 22px}
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.grid h3{margin:8px 0 4px;font-size:18px}.grid p{margin:0;color:var(--mut);font-size:15px}
+.ico{font-size:26px}
+/* player */
+.player{display:grid;grid-template-columns:1fr;gap:0;padding:0;overflow:hidden}
+@media(min-width:760px){.player{grid-template-columns:1.1fr 1fr}}
+.now{padding:24px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.cover{aspect-ratio:1;width:100%;max-width:240px;border-radius:14px;background:linear-gradient(135deg,var(--b),var(--a));display:grid;place-items:center;font-size:64px;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover}
+.ttl{font-size:22px;font-weight:700;margin:0}.art{color:var(--mut);margin:0}
+.bar{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mut)}
+input[type=range]{flex:1;accent-color:var(--a);height:4px}
+.ctl{display:flex;gap:12px;align-items:center}
+.ctl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--bd);background:var(--s2);color:var(--fg);font-size:16px;cursor:pointer}
+.ctl button.big{width:56px;height:56px;background:linear-gradient(95deg,var(--a),var(--b));color:#04110f;border:0;font-size:20px}
+.list{border-top:1px solid var(--bd);max-height:340px;overflow:auto}
+@media(min-width:760px){.list{border-top:0;border-left:1px solid var(--bd)}}
+.row{display:flex;gap:12px;align-items:center;width:100%;padding:14px 20px;background:none;border:0;border-bottom:1px solid var(--bd);color:var(--fg);text-align:left;cursor:pointer;font:inherit}
+.row:hover,.row.on{background:var(--s2)}.row .n{color:var(--mut);width:22px;font-size:12px}.row .m{flex:1;min-width:0}
+.row b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row small{color:var(--mut)}
+.tag{font-size:11px;padding:2px 8px;border:1px solid var(--bd);border-radius:99px;color:var(--mut);text-transform:uppercase}
+.empty{padding:40px 24px;text-align:center;color:var(--mut)}
+/* gear */
+.gear{display:grid;gap:12px}
+.g{display:grid;grid-template-columns:110px 1fr;gap:6px 18px;padding:18px 22px}
+@media(max-width:560px){.g{grid-template-columns:1fr}}
+.g .k{color:var(--a);font-size:12px;text-transform:uppercase;padding-top:3px}.g b{font-size:18px}.g p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.soc{display:flex;flex-wrap:wrap;gap:10px}
+footer{border-top:1px solid var(--bd);padding:28px 0;color:var(--mut);font-size:14px;text-align:center}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand mono" href="#top">n3ko<span>212</span></a>
+<nav><a href="#music">Music</a><a href="#about">About</a><a href="#gear">Gear</a><a href="#contact">Contact</a></nav></div></header>
+
+<main id="top">
+<div class="hero"><canvas id="viz" aria-hidden="true"></canvas>
+<div class="w"><span class="chip mono">Music Maker · Remixer · Editor · Sound Engineer</span>
+<h1>Nico <em>&amp;</em> Raiko</h1>
+<p class="lead">Original music, remixes and clean edits. Made, mixed and mastered from first idea to final export.</p>
+<a class="btn p" href="#music">Listen</a><a class="btn" href="#contact">Work with us</a></div></div>
+
+<section id="music"><div class="w"><h2 class="mono">01 / Music</h2><p class="t">Favorite songs</p>
+<div class="card player"><div class="now">
+<div class="cover" id="cover"><img src="music/cover.png" alt=""></div>
+<div><p class="ttl" id="ttl">Nothing playing</p><p class="art" id="art">Nico &amp; Raiko</p></div>
+<div class="bar mono"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek"><span id="dur">0:00</span></div>
+<div class="ctl"><button id="prev" aria-label="Previous">⏮</button><button id="play" class="big" aria-label="Play">▶</button><button id="next" aria-label="Next">⏭</button></div></div>
+<div class="list" id="list"></div></div>
+<audio id="au" preload="metadata"></audio></div></section>
+
+<section id="about"><div class="w"><h2 class="mono">02 / About</h2><p class="t">Nico &amp; Raiko</p>
+<div class="grid">
+<div class="card"><div class="ico">🎹</div><h3>Music making</h3><p>Original tracks and beats, from a rough idea to a finished song.</p></div>
+<div class="card"><div class="ico">🔁</div><h3>Remixing</h3><p>New grooves and fresh identities for songs worth a second life.</p></div>
+<div class="card"><div class="ico">✂️</div><h3>Editing</h3><p>Tight, clean audio and video edits for releases and clips.</p></div>
+<div class="card"><div class="ico">🎚️</div><h3>Sound engineering</h3><p>Live and studio mixing, cleanup and mastering that translates everywhere.</p></div>
+</div></div></section>
+
+<section id="gear"><div class="w"><h2 class="mono">03 / Gear</h2><p class="t">What we use</p><div class="gear" id="gearList"></div></div></section>
+
+<section id="contact"><div class="w"><h2 class="mono">04 / Contact</h2><p class="t">Let’s make something</p>
+<div class="card"><p style="margin-top:0;color:var(--mut)">Remix requests, mixing, editing or collabs: reach out on any platform as <b style="color:var(--fg)">n3ko212</b>.</p><div class="soc" id="soc"></div></div></div></section>
+</main>
+<footer><div class="w">© <span id="y"></span> Nico &amp; Raiko · n3ko212</div></footer>
+
+<script>
+/* ============ EDIT ME ============ */
+// Drop audio files into /music, then list them here. Use type: "Original" / "Remix" / "Edit" for your own work.
+// file: path to the audio file · cover: optional image path (defaults to music/cover.png) · type: Original / Remix / Edit
+const TRACKS = [
+  { title: "Sonata Musim Salju", artist: "Hazami", file: "music/sonata-musim-salju.mp3", type: "Favorite" },
+  { title: "Haruskah Kumati", artist: "Ada Band", file: "music/haruskah-kumati.flac", type: "Favorite" },
+  { title: "恋慕 (연모)", artist: "KANOMIYU", file: "music/koi-yeonmo.flac", type: "Favorite" },
+  { title: "Mendua (ft Dj Otnaira)", artist: "Bofago management Official", file: "music/mendua-bofago.m4a", type: "Favorite" },
+];
+const GEAR = [
+  { k: "Console", n: "Behringer Wing", d: "48 in / 16 out · 3× AES50 · Ethernet remote · Ultranet for P16 · WING-LIVE multitrack recording to SD" },
+  { k: "Stage box", n: "Midas DL251", d: "48 in / 16 out · 3× AES50 · EtherCON remote · diagnostic port · dual PSU (main + backup)" },
+  { k: "Music app", n: "ArchiveTune (Android)", d: "Customization, modules, local music and bit-perfect DAC. A month of use with no overlap or dropouts." },
+  { k: "DAW", n: "Add your DAW", d: "Main production software" },
+];
+const SOCIALS = [ // links with an empty url are hidden
+  { n: "GitHub", u: "https://github.com/n3ko212" },
+  { n: "SoundCloud", u: "" }, { n: "YouTube", u: "" }, { n: "Instagram", u: "" }, { n: "Discord", u: "" }, { n: "Email", u: "" },
+];
+/* ================================= */
+
+const $ = id => document.getElementById(id);
+const au = $("au"), fmt = s => isFinite(s) ? Math.floor(s/60) + ":" + String(Math.floor(s%60)).padStart(2,"0") : "0:00";
+let cur = -1, actx, an, data;
+
+$("y").textContent = new Date().getFullYear();
+$("gearList").innerHTML = GEAR.map(g => `<div class="card g"><div class="k mono">${g.k}</div><div><b>${g.n}</b><p>${g.d}</p></div></div>`).join("");
+$("soc").innerHTML = SOCIALS.filter(s => s.u).map(s => `<a class="btn" href="${s.u}" target="_blank" rel="noopener">${s.n}</a>`).join("") || '<span style="color:var(--mut)">Links coming soon.</span>';
+
+function renderList(){
+  $("list").innerHTML = TRACKS.length ? TRACKS.map((t,i) =>
+    `<button class="row${i===cur?" on":""}" data-i="${i}"><span class="n mono">${String(i+1).padStart(2,"0")}</span><span class="m"><b>${t.title}</b><small>${t.artist||"Nico & Raiko"}</small></span>${t.type?`<span class="tag mono">${t.type}</span>`:""}</button>`).join("")
+    : '<div class="empty">New music dropping soon.<br><small>Check back shortly.</small></div>';
+}
+function load(i, go){
+  const t = TRACKS[i]; if(!t) return; cur = i; au.src = t.file;
+  $("ttl").textContent = t.title; $("art").textContent = t.artist || "Nico & Raiko";
+  $("cover").innerHTML = `<img src="${t.cover||"music/cover.png"}" alt="">`;
+  if("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({title:t.title, artist:t.artist||"Nico & Raiko"});
+  renderList(); if(go) play();
+}
+function play(){
+  if(!TRACKS.length) return; if(cur<0) return load(0,true);
+  if(!actx){ try{ actx = new (window.AudioContext||window.webkitAudioContext)(); an = actx.createAnalyser(); an.fftSize = 128;
+    actx.createMediaElementSource(au).connect(an); an.connect(actx.destination); data = new Uint8Array(an.frequencyBinCount);}catch(e){an=null} }
+  if(actx && actx.state==="suspended") actx.resume(); au.play().catch(()=>{});
+}
+$("play").onclick = () => au.paused ? play() : au.pause();
+$("next").onclick = () => TRACKS.length && load((cur+1)%TRACKS.length, true);
+$("prev").onclick = () => TRACKS.length && load((cur-1+TRACKS.length)%TRACKS.length, true);
+$("list").onclick = e => { const b = e.target.closest(".row"); if(b) load(+b.dataset.i, true); };
+au.onplay = () => $("play").textContent = "⏸"; au.onpause = () => $("play").textContent = "▶";
+au.onended = () => $("next").click();
+au.onloadedmetadata = () => $("dur").textContent = fmt(au.duration);
+au.ontimeupdate = () => { $("cur").textContent = fmt(au.currentTime); if(au.duration) $("seek").value = au.currentTime/au.duration*100; };
+$("seek").oninput = e => { if(au.duration) au.currentTime = e.target.value/100*au.duration; };
+renderList();
+
+/* visualizer: reacts to the music, gentle idle wave otherwise */
+const cv = $("viz"), c = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+function size(){ const r = devicePixelRatio||1; cv.width = cv.clientWidth*r; cv.height = cv.clientHeight*r; }
+addEventListener("resize", size); size();
+function draw(t){
+  const W = cv.width, H = cv.height, n = 64, w = W/n; c.clearRect(0,0,W,H);
+  const g = c.createLinearGradient(0,0,W,0); g.addColorStop(0,"#5eead4"); g.addColorStop(1,"#818cf8"); c.fillStyle = g;
+  const live = an && !au.paused; if(live) an.getByteFrequencyData(data);
+  for(let i=0;i<n;i++){
+    const v = live ? data[Math.floor(i*data.length/n)]/255 : .18+.14*Math.sin(t/700+i*.45)+.06*Math.sin(t/330+i);
+    const h = Math.max(4, v*H*.95); c.fillRect(i*w+w*.18, H-h, w*.64, h);
+  }
+  if(!still) requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
