@@ -1,8 +1,18 @@
 # Nico & Raiko (n3ko212)
 
-A static one-page site: no build step, no dependencies.
+Static site + two tiny Vercel functions. No build step.
 
-- `index.html`: the whole site (edit TRACKS, GEAR and SOCIALS near the bottom)
-- `music/`: drop audio files and cover art here
+- `index.html` : the site. Edit TRACKS, SERVICES, GEAR and SOCIALS near the bottom.
+- `intro.mp4` : plays first on every load and fades out when it ends (no skip button).
+- `music/` and `img/` : songs, covers and gear photos.
+- `secret.html` + `api/` : the hidden "Inner circle" news page.
 
-Deploy: replace the old repo contents with these files, commit, and Vercel serves it as a static site.
+## Secret news page
+Open the site and tap the n3ko212 logo 5 times (or go to `/secret`).
+
+Setup (once), in Vercel: Project → Settings → Environment Variables:
+- `NEWS_PASSWORD` : the password you give to your inner circle (required)
+- `NEWS_SECRET` : any long random text (optional, makes login tokens harder to forge)
+Then redeploy.
+
+Post news by editing `api/_news.js` on GitHub (add a post at the top and commit). The news lives on the server and is only sent to people who log in.
